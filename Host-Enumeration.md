@@ -21,7 +21,36 @@ PowerShell:
 	$env:TEMP
 	$env:ComSpec
 	Tree $home 
-		
+	Copy any of the commands to clipboard with  | clip.exe (i.e.; Tree $home | clip.exe )
+
+**WMIC:**
+
+	wmic process list brief
+	wmic group list brief
+	wmic group list brief
+	wmic computerystem list full /format:list  
+	wmic process list /format:list  
+	wmic ntdomain list /format:list  
+	wmic useraccount list /format:list  
+	wmic group list /format:list  
+	wmic sysaccount list /format:list 
+
+**PowerShell WMI CMDlets:**
+
+	Get-WmiObject -Class Win32_UserAccount -Filter  "LocalAccount='True'"
+	Get-WmiObject -Class Win32_UserAccount -Filter  "LocalAccount='True'" | Select PSComputername, Name, Status, Disabled, AccountType, Lockout, PasswordRequired, PasswordChangeable, SID
+	
+**PowerShell CIM CMDlets:**<BR>
+https://technet.microsoft.com/en-us/itpro/powershell/windows/cimcmdlets/get-ciminstance
+
+Local:
+
+	Get-CimInstance Win32_OperatingSystem | Select-Object  Caption, InstallDate, ServicePackMajorVersion, OSArchitecture, BootDevice,  BuildNumber, CSName | FL
+	Get-CimInstance -ClassName Win32_Process
+
+Remote:
+	
+	Get-CimInstance -ClassName Win32_ComputerSystem -ComputerName Server01,Server02	
 
 Empire Module:<BR>
 <https://github.com/EmpireProject/Empire/blob/master/data/module_source/situational_awareness/host/Invoke-WinEnum.ps1>
