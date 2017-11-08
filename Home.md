@@ -7,6 +7,7 @@ Get OS, Domain, username, active connections:
 	systeminfo
 
 PowerShell:
+
 	Get-Childitem -Path Env:* | Sort-Object Name
 	$env:COMPUTERNAME
 	$env:USERDOMAIN
